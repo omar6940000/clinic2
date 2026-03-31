@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DentalCare Premium - Your Smile Starts Here</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Vue.js -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+      
+
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-tooth"></i>
+                DentalCare
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex gap-3">
+                    <a href="booking.html" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu" style="position: fixed; top: 0; right: -100%; width: 80%; max-width: 300px; height: 100vh; background: white; z-index: 1000; padding: 30px; transition: right 0.3s ease; box-shadow: -5px 0 20px rgba(0,0,0,0.1);">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <span class="fw-bold fs-5">Menu</span>
+            <button onclick="toggleMobileMenu()" class="btn btn-link text-dark p-0">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="d-flex flex-column gap-3">
+            <a class="nav-link" href="#home" onclick="toggleMobileMenu()">Home</a>
+            <a class="nav-link" href="#services" onclick="toggleMobileMenu()">Services</a>
+            <a class="nav-link" href="#about" onclick="toggleMobileMenu()">About</a>
+            <a class="nav-link" href="#testimonials" onclick="toggleMobileMenu()">Testimonials</a>
+            <a class="btn btn-primary mt-3" href="#cta" onclick="toggleMobileMenu()">Book Now</a>
+        </div>
+    </div>
+    <br><br>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="particles" id="particles"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Your Smile Starts Here</h1>
+                        <p class="hero-subtitle">Experience premium dental care with our expert team. We combine cutting-edge technology with compassionate care to give you the perfect smile.</p>
+                        <div class="hero-buttons">
+                            <a href="#cta" class="btn btn-primary">
+                                <i class="fas fa-calendar-alt me-2"></i>Book Appointment
+                            </a>
+                            <a href="https://wa.me/201280402765" target="_blank" class="btn btn-whatsapp">
+                                <i class="fab fa-whatsapp me-2"></i>Contact via WhatsApp
+                            </a>
+                        </div>
+                        <div class="stats-row" id="app">
+                            <div class="stat-item">
+                                <div class="stat-number">{{ stats.patients }}+</div>
+                                <div class="stat-label">Happy Patients</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">{{ stats.experience }}+</div>
+                                <div class="stat-label">Years Experience</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">{{ stats.doctors }}</div>
+                                <div class="stat-label">Expert Doctors</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&h=600&fit=crop" alt="Professional Dentist" class="hero-image">
+                        <div class="floating-card card-1">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fas fa-star text-warning"></i>
+                                <span class="fw-bold">4.9 Rating</span>
+                            </div>
+                        </div>
+                        <div class="floating-card card-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fas fa-shield-alt text-primary"></i>
+                                <span class="fw-bold">Certified</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">Our Services</span>
+                <h2 class="section-title">Comprehensive Dental Care</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-teeth"></i>
+                        </div>
+                        <h3>General Dentistry</h3>
+                        <p>Regular checkups, cleanings, fillings, and preventive care to maintain optimal oral health.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-teeth-open"></i>
+                        </div>
+                        <h3>Cosmetic Dentistry</h3>
+                        <p>Teeth whitening, veneers, and smile makeovers to enhance your beautiful smile.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tooth"></i>
+                        </div>
+                        <h3>Dental Implants</h3>
+                        <p>Permanent tooth replacement solutions that look, feel, and function like natural teeth.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-braces"></i>
+                        </div>
+                        <h3>Orthodontics</h3>
+                        <p>Braces, Invisalign, and bite correction for perfectly aligned teeth and a confident smile.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&h=450&fit=crop" alt="Modern Dental Clinic" class="about-image">
+                </div>
+                <div class="col-lg-6"  data-aos="zoom-in-up">
+                    <div class="about-content">
+                        <span class="section-subtitle">About Us</span>
+                        <h2>Why Choose DentalCare?</h2>
+                        <p>At DentalCare, we believe everyone deserves a healthy, beautiful smile. Our state-of-the-art clinic combines advanced technology with a warm, welcoming environment to provide exceptional dental care.</p>
+                        <ul class="feature-list">
+                            <li>
+                                <i class="fas fa-check"></i>
+                                Board-certified dental specialists
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                Latest dental technology and techniques
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                Painless and comfortable treatments
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                Flexible payment plans available
+                            </li>
+                        </ul>
+                        <a href="#cta" class="btn btn-primary mt-4">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Why Choose Us Section -->
+    <section class="why-choose">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">Why Choose Us</span>
+                <h2 class="section-title">The DentalCare Difference</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="choose-card">
+                        <div class="choose-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>Expert Doctors</h3>
+                        <p>Our team consists of highly qualified and experienced dental professionals.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="choose-card">
+                        <div class="choose-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h3>Modern Technology</h3>
+                        <p>We use the latest dental equipment for precise and effective treatments.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="choose-card">
+                        <div class="choose-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Patient Comfort</h3>
+                        <p>Relaxing environment with pain-free treatment options and sedation dentistry.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="choose-card">
+                        <div class="choose-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3>Quality Assurance</h3>
+                        <p>All treatments follow international standards and come with guarantees.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">Testimonials</span>
+                <h2 class="section-title">What Our Patients Say</h2>
+            </div>
+            <div class="swiper testimonialSwiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Patient" class="testimonial-avatar">
+                                <div class="testimonial-info">
+                                    <h4>Sarah Johnson</h4>
+                                    <span>Verified Patient</span>
+                                </div>
+                            </div>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"The best dental experience I've ever had! Dr. Smith and the entire team made me feel so comfortable. The clinic is beautiful and modern. Highly recommend!"</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Patient" class="testimonial-avatar">
+                                <div class="testimonial-info">
+                                    <h4>Michael Chen</h4>
+                                    <span>Verified Patient</span>
+                                </div>
+                            </div>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"I had a dental emergency and they fit me in immediately. The treatment was painless and the staff was incredibly professional. My teeth have never looked better!"</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="Patient" class="testimonial-avatar">
+                                <div class="testimonial-info">
+                                    <h4>Emily Davis</h4>
+                                    <span>Verified Patient</span>
+                                </div>
+                            </div>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"From the moment you walk in, you feel welcomed. The attention to detail and care they provide is exceptional. I've finally found my forever dentist!"</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" alt="Patient" class="testimonial-avatar">
+                                <div class="testimonial-info">
+                                    <h4>Robert Wilson</h4>
+                                    <span>Verified Patient</span>
+                                </div>
+                            </div>
+                            <div class="testimonial-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"The teeth whitening results were amazing! The doctor explained everything thoroughly and the process was completely comfortable. I'm smiling with confidence now!"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta" id="cta">
+        <div class="container">
+            <div class="cta-content" data-aos="fade-up">
+                <h2>Ready for a Perfect Smile?</h2>
+                <p>Book your appointment today and experience the highest standard of dental care. Your journey to a healthier, brighter smile starts here.</p>
+                <div class="cta-buttons">
+                    <a href="tel:+201280402765" class="btn btn-primary">
+                        <i class="fas fa-phone me-2"></i>Call Now
+                    </a>
+                    <a href="https://wa.me/201280402765" target="_blank" class="btn btn-outline">
+                        <i class="fab fa-whatsapp me-2"></i>WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <i class="fas fa-tooth"></i>
+                        DentalCare
+                    </div>
+                    <p class="footer-about">Providing exceptional dental care with compassion and expertise. Your smile is our priority.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">General Dentistry</a></li>
+                        <li><a href="#">Cosmetic Dentistry</a></li>
+                        <li><a href="#">Dental Implants</a></li>
+                        <li><a href="#">Orthodontics</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <ul class="footer-links contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            123 Dental Street, Medical District
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            +20 (128) 0402-765
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            omar6940000@gmail.com
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            Mon-Sat: 9:00 AM - 6:00 PM
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DentalCare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    
+    <script src="js/index.js"></script>
+</body>
+</html>
